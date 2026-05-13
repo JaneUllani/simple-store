@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
+use App\Mail\OrderPlaced;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Auth;
 
 class CheckoutController extends Controller
@@ -14,7 +16,9 @@ class CheckoutController extends Controller
 public function index()
 {
 $cart = session()->get('cart', []);
+
 // Redirect back to cart if it is empty
+
 if (empty($cart)) {
 return redirect()->route('cart.index')
 ->with('error', 'Your cart is empty!');
@@ -65,6 +69,14 @@ $product->decrement('stock', $item['quantity']);
 }
 // Clear the cart from the session
 session()->forget('cart');
+
+//Send confirmation email
+// After - pushes to queue, customer redirected instantly
+Mail::to($order->email)->queue(new OrderPlaced($order));
+
+// Redirect to Xendit payment page
+return redirect()->route('payment.pay', $order);
+
 return redirect()->route('checkout.success', $order->id)
 ->with('success', 'Order placed successfully!');
 }

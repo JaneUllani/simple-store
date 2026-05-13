@@ -11,7 +11,7 @@ class Order extends Model
 
     protected $fillable = [
         'user_id','name','email','phone','address',
-        'total_amount','status','invoice_url'
+        'total_amount','status','invoice_url',
     ];
 
     //An order belongs to one user 

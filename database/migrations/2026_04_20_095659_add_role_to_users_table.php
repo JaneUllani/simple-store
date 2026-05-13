@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->enum('role',['admin','customer',])->default('customer');
+            $table->string('invoice_url')->nullable();
         });
     }
 
@@ -23,6 +24,8 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->dropColumn('role)');
+            $table->dropColumn('invoice_url');
         });
+        
     }
 };
